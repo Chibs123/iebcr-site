@@ -140,17 +140,17 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .grelha .hoje{outline:2px solid var(--pt);outline-offset:-2px}
 .grelha .sel{background:var(--pt);color:#fff}.grelha .sel::after{background:#fff}
 #diaSel{margin-top:16px;padding-top:14px;border-top:2px solid var(--pt);font:500 16px/1.5 var(--sans);min-height:76px}
-.evento{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--pt)}
+.evento{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--pt)}
 .evento:last-child{border-bottom:2px solid var(--pt)}
 .evento .dt{font:800 54px/.9 var(--sans);font-stretch:112%;letter-spacing:-.03em;color:var(--az)}
 .evento .dt small{display:block;font:700 13px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--pt);margin-top:6px}
 .evento h3{font-size:30px;margin-bottom:4px}
 .evento p{font:500 15px var(--sans)}
-.ex{font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--az);color:var(--az);padding:3px 6px;margin-left:6px}
+.dt.sem{font-size:40px}.ex{font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--az);color:var(--az);padding:3px 6px;margin-left:6px}
 @media(max-width:800px){.ag2{grid-template-columns:1fr}.cal header h3{font-size:19px}}
 </style>
 <section id="agenda"><div class="w">
-  <div class="cab rev"><h2>Agenda</h2><p class="peq">Próximos encontros especiais<br>Eventos de exemplo</p></div>
+  <div class="cab rev"><h2>Agenda</h2><p class="peq">Encontros fixos<br>de cada semana</p></div>
   <div class="ag2">
     <div class="cal rev"><header><button id="ant" aria-label="Mês anterior">‹</button><h3 id="mes"></h3><button id="seg" aria-label="Mês seguinte">›</button></header><div class="grelha" id="grelha"></div><div id="diaSel" aria-live="polite"></div></div>
     <div id="lista" class="rev"></div>
@@ -213,11 +213,7 @@ const CULTOS=[
  {dia:3,hora:'20:00',nome:'Culto de oração'}
 ];
 const EVENTOS=[
- {data:'2026-12-20',hora:'11:30',nome:'Culto de Natal'},
- {data:'2026-12-31',hora:'22:00',nome:'Vigília de fim de ano'},
- {data:'2027-01-03',hora:'11:30',nome:'Santa Ceia'},
- {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'},
- {data:'2027-02-13',hora:'18:00',nome:'Noite de louvor'}
+ /* Eventos especiais, por exemplo: {data:'2027-01-03',hora:'11:30',nome:'Santa Ceia'} */
 ];
 /* Foto principal do topo: 'fotos/capa.jpg' */
 const FOTO_CAPA='';
@@ -268,7 +264,8 @@ function calendario(){
 }
 $('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').onclick=()=>{ver.setMonth(ver.getMonth()+1);calendario()};calendario();
 const fut=EVENTOS.filter(e=>e.data>=chave(hoje)).sort((a,b)=>a.data.localeCompare(b.data));
-$('lista').innerHTML=fut.length?fut.map(e=>{const d=new Date(e.data+'T12:00');return '<article class="evento"><div class="dt">'+d.getDate()+'<small>'+d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')+'</small></div><div><h3>'+e.nome+'<span class="ex">exemplo</span></h3><p>'+DIAS[d.getDay()]+' · '+e.hora+'</p></div></article>'}).join(''):'<p>Em breve anunciamos novos eventos.</p>';
+const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);return '<article class="evento"><div class="dt sem">'+DIAS[d].slice(0,3).toUpperCase()+'<small>Semanal</small></div><div><h3>'+DIAS[d]+'</h3><p>'+it.map(c=>c.hora+' · '+c.nome).join('<br>')+'</p></div></article>'}).join('');
+$('lista').innerHTML=fixos+fut.map(e=>{const d=new Date(e.data+'T12:00');return '<article class="evento"><div class="dt">'+d.getDate()+'<small>'+d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')+'</small></div><div><h3>'+e.nome+'</h3><p>'+DIAS[d.getDay()]+' · '+e.hora+'</p></div></article>'}).join('');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(e=>io.observe(e));
