@@ -138,6 +138,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 </style>
 <section id="cultos"><div class="w">
   <div class="cab rev"><h2>Cultos e<br>encontros</h2><p class="peq">Todas as semanas<br>Rua das Andorinhas, 68</p></div>
+  <div id="live" class="rev"></div>
   <div id="horas" class="rev"></div>
   <div id="avisos" class="rev"></div>
 </div></section>
@@ -277,7 +278,7 @@ footer .ph{background:rgba(255,255,255,.14);color:#fff}
 /* ====== EDITAR AQUI ====== */
 const CULTOS=[
  {dia:0,hora:'10:00',nome:'Escola Bíblica Dominical'},
- {dia:0,hora:'11:30',nome:'Culto'},
+ {dia:0,hora:'11:30',nome:'Culto',live:true},
  {dia:3,hora:'20:00',nome:'Reunião de oração'}
 ];
 /* Pausas: o encontro não se realiza entre 'de' e 'ate' (inclusive) */
@@ -287,11 +288,13 @@ const PAUSAS=[
 ];
 /* Dias com horário diferente: substitui o horário normal desse dia */
 const ESPECIAIS=[
- {data:'2026-12-20',titulo:'Culto de Natal e confraternização',itens:[{hora:'17:00',nome:'Culto de Natal'},{hora:'18:30',nome:'Confraternização'}]},
- {data:'2026-12-27',titulo:'Culto mais cedo',itens:[{hora:'11:00',nome:'Culto'}]}
+ {data:'2026-12-20',titulo:'Culto de Natal e confraternização',itens:[{hora:'17:00',nome:'Culto de Natal',live:true},{hora:'18:30',nome:'Confraternização'}]},
+ {data:'2026-12-27',titulo:'Culto mais cedo',itens:[{hora:'11:00',nome:'Culto',live:true}]}
 ];
 /* Outros eventos: {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'} */
 const EVENTOS=[];
+/* Transmissão em direto dos cultos com live:true. url: ligação da live; onde: 'Facebook', 'YouTube'...; duracao: minutos que a live fica "a decorrer" */
+const LIVE={url:'',onde:'',duracao:90};
 /* Foto principal do topo: 'fotos/capa.jpg' */
 const FOTO_CAPA='';
 /* Para pôr fotos: ['fotos/1.jpg','fotos/2.jpg', ...] (até 6) */
@@ -322,10 +325,10 @@ $('trilho').innerHTML=fx+fx+fx+fx;
 $('rodhoras').innerHTML=[0,3].map(d=>'<span class="dh"><b>'+DIAS[d]+'</b><br>'+CULTOS.filter(c=>c.dia===d).map(c=>c.hora+' · '+c.nome).join('<br>')+'</span>').join('');
 
 let ultimo=-1;
-$('horas').innerHTML=CULTOS.map((c,i)=>'<div class="linha" data-i="'+i+'"><span class="d">'+(ultimo!==c.dia?(ultimo=c.dia,DIAS[c.dia]):'')+'</span><time>'+c.hora+'</time><span class="n">'+c.nome+'</span><em></em></div>').join('');
+$('horas').innerHTML=CULTOS.map((c,i)=>'<div class="linha" data-i="'+i+'"><span class="d">'+(ultimo!==c.dia?(ultimo=c.dia,DIAS[c.dia]):'')+'</span><time>'+c.hora+'</time><span class="n">'+c.nome+(c.live?'<span class="live-tag">Em direto</span>':'')+'</span><em></em></div>').join('');
 const hojeK=chave(agoraPT());
 const avisos=[...PAUSAS.filter(p=>p.ate>=hojeK).map(p=>'<p><b>'+p.nome+'</b>: última a '+p.ultima+'; regressa a '+p.volta+'.</p>'),
- ...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>'<p><b>'+cap(doChave(e.data).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</b>: '+e.itens.map(i=>i.nome.toLowerCase()+' às '+i.hora).join(', ')+'.</p>')];
+ ...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>'<p><b>'+cap(doChave(e.data).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</b>: '+e.itens.map(i=>i.nome.toLowerCase()+' às '+i.hora+(i.live?' (em direto)':'')).join(', ')+'.</p>')];
 $('avisos').innerHTML=avisos.length?'<h3>Natal e fim de ano</h3>'+avisos.join(''):'';
 $('mins').innerHTML=[0,1,2,3].map(i=>{const m=MINISTERIOS[i]||{};return '<article><div class="foto">'+(m.foto?'<img alt="'+(m.nome||'Ministério')+'" src="'+m.foto+'">':'<span>TEMPLATE · foto</span>')+'</div><h3>'+(m.nome||'<span class="ph">TEMPLATE · ministério '+(i+1)+'</span>')+'</h3><p>'+(m.texto||'<span class="ph">TEMPLATE · descrição curta</span>')+'</p></article>'}).join('');
 $('gal').innerHTML=[0,1,2,3,4,5].map(i=>'<div class="foto">'+(GALERIA[i]?'<img alt="Foto da igreja" src="'+GALERIA[i]+'">':'<span>TEMPLATE · foto '+(i+1)+'</span>')+'</div>').join('');
@@ -338,7 +341,25 @@ function proximo(){
  }
  return null;
 }
+const lvTxt=()=>{const l=CULTOS.filter(c=>c.live);return l.length?'Todos os domingos às '+l.map(c=>c.hora).join(' e '):''};
+function proxLive(){
+ const n=agoraPT();
+ for(let off=0;off<120;off++){
+  const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+off);
+  for(const c of doDia(d)){if(!c.live)continue;const [h,m]=c.hora.split(':'),s=new Date(d);s.setHours(+h,+m,0,0);if(n<new Date(+s+LIVE.duracao*6e4))return{c,s,agora:n>=s}}
+ }
+ return null;
+}
+function renderLive(){
+ const el=$('live'),px=proxLive();
+ if(!px){el.innerHTML='';el.hidden=true;return}
+ el.hidden=false;el.classList.toggle('on-air',px.agora);
+ const k=chave(px.s),esp=ESPECIAIS.some(e=>e.data===k),dia=cap(px.s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}));
+ const btn=LIVE.url?'<a class="btn az" target="_blank" rel="noopener" href="'+LIVE.url+'">'+(px.agora?'Ver agora':'Ver em direto')+(LIVE.onde?' no '+LIVE.onde:'')+'</a>':'<span class="ph">TEMPLATE · link da transmissão</span>';
+ el.innerHTML='<div><p class="lt"><i></i>'+(px.agora?'A transmitir agora':'Em direto')+'</p><h3>'+(px.agora?px.c.nome:(esp?px.c.nome+' em direto':'Acompanha o culto online'))+'</h3><p>'+(px.agora?dia+' · '+px.c.hora:'Próxima transmissão: '+dia+', '+px.c.hora+(esp?'':' · '+px.c.nome))+'</p>'+(lvTxt()&&!px.agora?'<p style="opacity:.7;margin-top:4px">'+lvTxt()+'.</p>':'')+'</div><div class="ac">'+btn+'</div>';
+}
 function atualiza(){
+ renderLive();
  const px=proximo();
  if(!px){$('prox').textContent='';$('cdia').textContent='Em breve';$('chora').textContent='';return}
  const {c,s}=px,v=Math.floor((s-agoraPT())/6e4),esp=ESPECIAIS.some(e=>e.data===chave(s)),longe=v>=7*1440;
@@ -363,16 +384,16 @@ function calendario(){
   b.className=[doDia(d).length&&!especial&&'fixo',especial&&'ev',k===chave(hoje)&&'hoje',k===sel&&'sel'].filter(Boolean).join(' ');
   b.setAttribute('aria-label',d.toLocaleDateString('pt-PT',{day:'numeric',month:'long'}));b.onclick=()=>{sel=k;calendario()};g.appendChild(b)}
  const s=doChave(sel),it=doDia(s);
- $('diaSel').innerHTML='<strong>'+cap(s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</strong><br>'+(it.length?it.map(x=>x.hora+' · '+x.nome).join('<br>'):'Sem encontros neste dia.');
+ $('diaSel').innerHTML='<strong>'+cap(s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</strong><br>'+(it.length?it.map(x=>x.hora+' · '+x.nome+(x.live?'<span class="live-tag">Em direto</span>':'')).join('<br>'):'Sem encontros neste dia.');
 }
 $('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').onclick=()=>{ver.setMonth(ver.getMonth()+1);calendario()};calendario();
 const cartao=(dt,tit,corpo)=>'<article class="evento"><div class="dt'+(dt.sem?' sem':'')+'">'+dt.t+'<small>'+dt.s+'</small></div><div><h3>'+tit+'</h3><p>'+corpo+'</p></div></article>';
 const dataCartao=k=>{const d=doChave(k);return{t:d.getDate(),s:d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')}};
-const especiais=[...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.titulo,corpo:e.itens.map(i=>i.hora+' · '+i.nome).join('<br>')})),
+const especiais=[...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.titulo,corpo:e.itens.map(i=>i.hora+' · '+i.nome+(i.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')})),
  ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora}))].sort((a,b)=>a.k.localeCompare(b.k));
 const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);
  const pz=it.map(c=>PAUSAS.find(p=>p.nome===c.nome&&p.ate>=hojeK)).filter(Boolean).map(p=>'<small class="pz">'+p.nome+': última a '+p.ultima+', regressa a '+p.volta+'</small>').join('');
- return cartao({sem:1,t:DIAS[d].slice(0,3).toUpperCase(),s:'Semanal'},DIAS[d],it.map(c=>c.hora+' · '+c.nome).join('<br>')+pz)}).join('');
+ return cartao({sem:1,t:DIAS[d].slice(0,3).toUpperCase(),s:'Semanal'},DIAS[d],it.map(c=>c.hora+' · '+c.nome+(c.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')+pz)}).join('');
 $('lista').innerHTML=especiais.map(e=>cartao(dataCartao(e.k),e.tit,e.corpo)).join('')+fixos;
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
@@ -478,5 +499,20 @@ var cp=document.getElementById('painel');
 if(!rm&&cp&&matchMedia('(hover:hover) and (pointer:fine)').matches){var r;addEventListener('mousemove',function(e){if(r)return;r=requestAnimationFrame(function(){r=0;if(scrollY>innerHeight)return;cp.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);cp.style.setProperty('--my',(e.clientY/innerHeight-.5)*2)})},{passive:true})}
 })();
 </script>
+<style id="live-css">
+#live{border:2px solid var(--texto);padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+#live .lt{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--azt);display:flex;align-items:center;gap:10px}
+#live .lt i{display:inline-block;width:9px;height:9px;background:var(--az);animation:ponto 2s ease-out infinite}
+#live h3{font:800 clamp(24px,3.2vw,38px)/1.05 var(--sans);font-stretch:112%;letter-spacing:-.025em;margin:10px 0 8px}
+#live p{font:500 16px/1.5 var(--sans)}
+#live .ac{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#live.on-air{background:var(--az);border-color:var(--az);color:#fff}
+#live.on-air .lt{color:#fff}#live.on-air .lt i{background:#fff;box-shadow:0 0 0 0 #fff}
+#live.on-air .btn{background:#fff;color:#0b0b0b;border-color:#fff}
+.live-tag{font:700 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:var(--az);color:#fff;padding:4px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px;display:inline-block}
+#live .ph{font:600 14px/1.3 var(--sans);padding:12px 16px;background:var(--cz);color:var(--texto);display:inline-block}
+#live.on-air .ph{background:#fff;color:#0b0b0b}
+@media(max-width:700px){#live{grid-template-columns:minmax(0,1fr);padding:18px}}
+</style>
 </body>
 </html>
