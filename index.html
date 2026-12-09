@@ -68,7 +68,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .trilho span{font:800 clamp(22px,3vw,34px)/1 var(--sans);font-stretch:112%;padding-right:2.2rem}
 .trilho i{font-style:normal;opacity:.55;padding-right:2.2rem}
 @keyframes corre{to{transform:translateX(-50%)}}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.capa{order:-1;aspect-ratio:16/10;max-height:36svh;margin:0 14px 14px 0}.capa .bloco{inset:14px -14px -14px 14px}.cartao{left:10px;bottom:10px;min-width:0;padding:10px 14px}.cartao .ch{font-size:44px}.cartao .cd{font-size:20px;margin-top:4px}.cartao .cm{display:none}#inicio{padding-top:84px}.lead{font-size:19px}}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.capa{order:-1;aspect-ratio:4/3;max-height:42svh;margin:0 14px 14px 0}.capa .bloco{inset:14px -14px -14px 14px}.cartao{left:10px;bottom:10px;min-width:0;padding:10px 14px}.cartao .ch{font-size:44px}.cartao .cd{font-size:20px;margin-top:4px}.cartao .cm{display:none}#inicio{padding-top:84px}.lead{font-size:19px}}
 </style>
 <header id="inicio"><div class="w hero">
   <div>
@@ -115,7 +115,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .vers small{display:block;font:700 13px var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;margin-top:10px}
 #quem .foto{background-color:rgba(255,255,255,.12);aspect-ratio:4/5}
 #quem .foto{background-image:linear-gradient(to top right,transparent calc(50% - .6px),rgba(255,255,255,.4) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(255,255,255,.4) 50%,transparent calc(50% + .6px))}
-@media(max-width:800px){.duas{grid-template-columns:1fr}}
+@media(max-width:800px){.duas{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="quem"><div class="w duas">
   <div class="rev">
@@ -151,7 +151,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .evento h3{font-size:30px;margin-bottom:4px}
 .evento p{font:500 15px var(--sans)}
 .dt.sem{font-size:40px}.ex{font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--az);color:var(--az);padding:3px 6px;margin-left:6px}
-@media(max-width:800px){.ag2{grid-template-columns:1fr}.cal header h3{font-size:19px}}
+@media(max-width:800px){.ag2{grid-template-columns:minmax(0,1fr)}#lista{order:-1}.cal header h3{font-size:19px}.evento{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:16px 0}.evento .dt{font-size:44px}.evento .dt.sem{font-size:32px}.evento h3{font-size:23px}.cal{padding:14px}}
 </style>
 <section id="agenda"><div class="w">
   <div class="cab rev"><h2>Agenda</h2><p class="peq">Encontros da semana<br>e datas especiais</p></div>
@@ -188,7 +188,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .dados dt{font:700 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;margin-top:18px;opacity:.6}
 .dados dd a{border-bottom:2px solid var(--az);text-decoration:none}
 .ph{background:var(--cz);padding:2px 8px}
-@media(max-width:800px){.vis{grid-template-columns:1fr}}
+@media(max-width:800px){.vis{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--pt);color:#fff;padding:44px 0}
 footer .w{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 footer svg{width:84px;height:104px}
