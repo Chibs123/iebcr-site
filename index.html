@@ -44,6 +44,18 @@ h2{font-size:clamp(40px,6.4vw,92px)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="loader-css">
+#lr{stroke-dasharray:302;stroke-dashoffset:302}#lv{stroke-dasharray:46;stroke-dashoffset:46}#lh{stroke-dasharray:28;stroke-dashoffset:28}
+#loader{position:fixed;inset:0;z-index:999;background:var(--fundo);display:grid;place-content:center;justify-items:center;gap:22px;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}
+html:not(.carrega) #loader{display:none}
+#loader .lcruz{width:120px;height:120px;overflow:visible;animation:lentra .7s cubic-bezier(.2,.8,.2,1) both}
+#loader .nm{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--texto);opacity:0}
+@keyframes lentra{from{opacity:0;transform:translateY(10px)}}
+html.sai #loader{transform:translateY(-100%);visibility:hidden}
+html.carrega:not(.pronto){overflow:hidden}
+html.carrega:not(.pronto) *:not(#loader):not(#loader *){animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ln>span{transform:none}.capa .bloco,.capa .fotocapa{clip-path:none}.cartao{opacity:1;transform:none}.js .rev{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div id="loader" role="status" aria-label="A carregar"><svg class="lcruz" viewBox="0 0 120 120" aria-hidden="true"><circle id="lr" cx="60" cy="60" r="48" fill="none" stroke="var(--az)" stroke-width="3" stroke-linecap="round" transform="rotate(-90 60 60)"/><line id="lv" x1="60" y1="34" x2="60" y2="80" stroke="var(--texto)" stroke-width="3" stroke-linecap="round"/><line id="lh" x1="46" y1="48" x2="74" y2="48" stroke="var(--texto)" stroke-width="3" stroke-linecap="round"/></svg><div class="nm" id="ltx">IEBCR II · Setúbal</div></div>
@@ -387,17 +399,6 @@ h1{font-size:clamp(40px,8.4vw,68px);margin:8px 0 14px}
 .lead{font-size:16px}.prox{margin:12px 0 16px;font-size:13px}.btn{padding:11px 16px;font-size:14px}
 .cartao{left:-14px;bottom:10px;padding:8px 12px}.cartao .ch{font-size:34px}.cartao .cd{font-size:15px}.cartao .cm{display:none}
 }
-</style>
-<style id="loader-css">
-#loader{position:fixed;inset:0;z-index:999;background:var(--fundo);display:grid;place-content:center;justify-items:center;gap:22px;transition:transform .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s}
-html:not(.carrega) #loader{display:none}
-#loader .lcruz{width:120px;height:120px;overflow:visible;animation:lentra .7s cubic-bezier(.2,.8,.2,1) both}
-#loader .nm{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--texto);opacity:0}
-@keyframes lentra{from{opacity:0;transform:translateY(10px)}}
-html.sai #loader{transform:translateY(-100%);visibility:hidden}
-html.carrega:not(.pronto){overflow:hidden}
-html.carrega:not(.pronto) *:not(#loader):not(#loader *){animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.ln>span{transform:none}.capa .bloco,.capa .fotocapa{clip-path:none}.cartao{opacity:1;transform:none}.js .rev{opacity:1;transform:none}}
 </style>
 <script>
 (function(){var h=document.documentElement;if(!h.classList.contains('carrega'))return;
