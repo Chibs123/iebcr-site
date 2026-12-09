@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IEBCR II Setúbal</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+:root{--az:#3a64ec;--pt:#0b0b0d;--br:#fff;--cz:#e8e8e6;--sans:Archivo,system-ui,sans-serif;--serif:Newsreader,Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--br);color:var(--pt);font:400 19px/1.6 var(--serif);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--sans);font-weight:800;font-stretch:112%;line-height:.95;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(40px,6.4vw,92px)}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.peq{font:500 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-block;font:700 15px/1 var(--sans);padding:16px 24px;border:2px solid var(--pt);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--pt);color:var(--br)}
+.btn.az{background:var(--az);border-color:var(--az);color:#fff}.btn.az:hover{background:var(--pt);border-color:var(--pt)}
+.js .rev{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rev.on{opacity:1;transform:none}
+.foto{position:relative;min-height:180px;background-color:var(--cz);background-image:linear-gradient(to top right,transparent calc(50% - .6px),rgba(0,0,0,.18) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(0,0,0,.18) 50%,transparent calc(50% + .6px));display:flex;align-items:flex-end;padding:14px;overflow:hidden}
+.foto span{background:var(--br);color:var(--pt);font:700 12px/1 var(--sans);letter-spacing:.08em;padding:7px 9px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="234 87 731 904"><path fill="currentColor" d="M573,971C536,967 512,962 494,956C490,954 484,952 480,951C454,942 419,923 386,899C374,890 334,851 328,841C327,839 321,831 316,823C310,816 304,807 303,805C302,803 300,800 300,799C297,796 281,763 278,755C277,751 274,742 271,735C264,715 258,686 256,666C253,635 255,586 259,566C260,561 262,553 263,546C264,540 266,532 268,528C269,523 271,517 272,514C277,499 293,464 302,450C320,423 327,413 342,396C365,370 392,347 417,332C435,322 437,320 440,319C441,319 444,317 446,316C449,315 452,313 453,313C454,312 458,310 461,309C467,306 478,302 494,297C498,295 505,293 508,292C512,291 519,289 524,288C529,288 539,286 546,285C572,279 629,279 653,284C658,285 667,287 672,288C677,288 685,290 688,291C692,293 699,295 704,296C717,300 741,310 760,319C815,348 869,400 900,454C906,465 919,492 921,498C922,500 923,504 925,506C926,509 928,514 928,518C929,521 931,527 932,531C934,535 935,541 936,544C937,548 938,556 940,561C942,570 944,591 946,615C946,630 944,674 941,684C941,688 939,697 937,705C935,713 933,722 932,724C931,727 930,731 929,733C928,736 926,741 924,746C923,750 921,756 920,759C919,761 918,766 916,768C915,771 913,774 913,775C912,776 911,780 909,782C908,784 905,789 904,792C899,801 893,811 889,817C886,821 883,825 881,828C857,865 809,907 764,931C746,940 722,951 714,953C711,954 707,955 704,956C702,958 697,959 694,959C691,960 684,961 680,963C660,969 598,974 573,971ZM639,949C641,948 649,947 658,945C666,944 677,942 682,940C687,938 693,937 696,936C702,935 717,929 728,925C731,923 737,920 741,918C772,903 798,885 823,862C837,848 854,829 862,817C864,814 868,808 871,804C877,795 887,779 888,776C888,774 890,771 891,769C893,766 895,762 896,759C897,756 899,751 900,748C902,745 903,743 903,742C903,741 905,736 907,731C909,725 912,718 912,714C913,710 914,705 915,703C919,694 924,651 924,630C924,610 919,564 916,556C916,553 914,548 913,543C907,519 893,484 883,468C882,466 878,460 875,454C871,449 868,444 868,443C867,443 864,439 860,433C842,408 803,370 785,360C783,359 779,356 776,354C773,352 769,349 765,347C762,345 758,343 756,341C754,340 750,338 746,337C743,335 738,333 734,331C730,330 725,327 722,325C709,320 690,314 672,310C668,309 660,307 656,307C630,301 563,302 538,308C531,310 523,311 520,312C511,313 470,328 462,333C460,334 457,335 454,336C452,337 449,339 447,340C445,342 442,344 440,344C437,345 418,357 404,367C392,376 365,402 355,414C353,416 350,420 348,423C341,431 337,435 335,440C334,442 330,448 327,452C319,464 314,472 312,477C311,480 309,483 308,485C307,486 305,490 304,492C303,495 302,499 300,502C298,506 289,534 287,542C286,546 285,551 284,554C278,570 274,630 277,651C277,655 278,663 279,669C280,681 283,699 285,704C286,705 287,710 288,714C288,718 290,724 291,727C293,729 295,734 295,738C296,741 298,746 300,749C302,752 303,757 304,760C305,762 306,766 308,768C309,771 311,774 312,776C315,782 323,796 331,808C346,829 346,830 376,861C380,865 385,870 388,872C390,874 395,878 399,881C407,888 415,894 426,900C431,903 436,906 437,907C448,914 481,929 498,934C502,935 508,937 512,939C516,940 523,942 530,943C536,944 546,946 552,947C558,948 568,950 574,950C587,951 635,950 639,949ZM375,842C373,841 372,838 373,836C374,833 377,832 385,831C389,830 394,828 395,827C397,826 402,824 407,823C412,823 418,821 422,819C425,818 432,816 437,816C442,815 448,813 452,812C455,811 465,809 473,808C482,806 491,804 494,803C497,802 505,801 511,800C529,798 537,797 545,795C555,792 572,791 635,788C659,787 704,788 722,790C728,790 741,791 751,792C761,793 771,794 774,794C778,795 783,796 787,797C791,798 797,799 801,799C806,800 813,801 818,803C823,804 831,806 835,807C847,809 849,810 847,815C845,819 842,820 837,818C835,818 830,817 825,816C821,816 815,814 812,813C808,811 794,809 780,808C776,807 768,806 761,805C720,797 588,798 550,806C545,807 539,808 535,808C526,808 511,810 500,813C495,815 486,816 481,817C475,818 468,819 464,820C461,822 453,824 448,825C442,825 434,827 429,829C424,831 417,832 413,833C409,834 403,836 400,837C396,839 392,840 391,840C390,840 387,841 385,842C380,843 377,843 375,842ZM424,787C422,786 422,784 422,771C423,737 422,692 420,691C417,688 410,687 378,688C355,688 344,688 343,687C338,684 343,677 355,669C358,667 362,664 365,662C367,660 371,658 372,656C374,655 377,653 380,651C382,650 385,647 388,646C390,645 392,643 393,642C394,641 397,640 400,638C402,637 405,636 405,635C406,634 409,632 413,630C416,628 422,625 426,623C430,621 435,618 439,616C447,612 448,608 442,602C431,591 428,578 431,556C435,532 459,519 475,532C487,542 492,558 489,577C488,590 490,593 498,587C501,585 505,584 508,583C510,582 515,581 517,579C520,578 528,576 535,574C542,573 549,572 550,571C560,568 578,568 580,572C580,573 571,584 567,587C564,588 561,591 558,594C556,597 553,600 552,601C549,603 544,607 530,621C528,623 525,625 524,626C522,628 522,628 522,696C522,733 522,765 523,768C524,773 523,777 520,779C517,782 514,781 512,776C512,774 509,771 507,768C498,758 495,754 492,751C488,745 483,737 480,733C475,727 470,729 464,739C461,742 456,751 453,754C452,756 450,759 448,761C447,762 444,767 441,771C438,775 435,780 434,782C430,789 427,791 424,787ZM769,782C767,780 766,778 766,777C766,777 765,774 763,772C761,770 759,767 758,765C756,764 753,759 750,755C747,751 743,746 742,743C740,741 739,739 738,739C737,738 736,736 735,733C732,727 725,725 721,731C720,732 719,735 717,736C716,737 714,740 713,742C711,747 706,753 701,758C699,760 697,763 696,764C692,770 686,777 683,777C679,777 678,774 678,754C680,626 680,626 670,618C668,616 662,611 658,608C649,598 629,580 625,576C622,573 621,570 624,568C628,566 650,568 660,571C665,573 672,574 676,575C681,576 685,577 688,579C690,581 694,582 696,583C698,583 702,584 704,585C711,588 712,588 712,568C712,552 712,552 716,544C728,522 744,519 759,534C768,542 769,545 770,560C772,579 769,590 759,600C752,606 754,610 763,614C766,616 771,618 773,620C775,622 778,623 778,623C779,623 782,625 785,627C789,629 792,631 792,631C793,631 796,633 799,635C802,637 806,639 808,640C809,641 812,643 814,644C815,645 819,648 822,650C835,658 857,674 858,677C860,680 859,684 857,685C856,685 843,685 823,685C791,684 791,684 786,686C783,688 781,689 780,690C780,691 779,708 779,751C778,778 778,781 777,783C774,786 771,785 769,782ZM442,751C448,742 456,730 459,727C461,726 463,723 464,720C469,710 475,709 482,718C483,720 487,724 489,728C491,731 495,735 496,737C513,761 512,763 511,687C511,640 511,627 512,625C513,621 528,607 542,595C550,588 552,585 548,584C546,583 529,587 523,589C521,590 516,592 513,593C509,593 505,595 503,597C501,598 497,600 493,601C490,602 484,604 480,606C476,608 468,612 462,615C456,618 451,621 450,621C450,622 448,623 445,624C443,625 440,627 438,629C437,630 433,632 431,633C428,634 424,636 422,638C420,640 417,641 416,641C416,641 413,643 411,644C408,646 404,649 402,650C400,650 398,652 397,653C395,654 393,656 391,657C389,657 386,659 385,661C383,662 380,664 377,665C372,668 368,676 373,676C374,676 382,676 392,676C418,675 423,675 426,676C432,678 432,680 432,719C432,739 433,755 433,756C435,760 438,758 442,751ZM767,755C768,754 768,741 768,717C768,686 769,681 770,678C773,673 776,673 804,672C832,672 830,672 830,670C831,668 830,666 826,665C823,664 820,662 818,660C817,659 812,655 807,653C802,651 797,647 796,646C794,644 790,642 787,640C784,639 781,637 780,636C779,636 777,634 774,633C772,632 768,630 767,629C765,627 762,626 760,625C758,624 754,622 753,620C751,619 748,617 746,616C744,616 731,609 722,604C720,603 716,602 714,601C712,600 707,599 704,597C702,595 697,594 694,593C691,592 687,591 685,590C681,587 677,586 667,584C663,583 658,582 656,581C648,577 648,585 656,591C659,593 666,599 672,605C677,610 683,616 685,617C690,621 690,621 689,686C688,758 688,757 698,744C705,735 710,728 714,724C715,722 718,718 720,716C724,709 730,709 735,715C736,717 739,721 741,724C743,726 745,729 745,729C745,730 746,732 748,734C752,737 757,745 760,752C762,756 765,757 767,755ZM465,599C467,598 474,591 477,585C479,583 480,567 479,561C478,554 476,550 470,543C462,534 457,534 448,545C442,554 441,557 441,568C441,579 442,585 446,589C447,591 449,594 450,595C453,600 459,601 465,599ZM751,593C758,585 759,583 760,570C760,557 759,551 755,546C753,544 751,541 749,539C747,537 747,537 742,537C734,537 731,538 726,548C722,557 722,557 722,567C722,577 722,578 725,585C734,601 740,603 751,593ZM599,566C597,563 597,563 597,495C597,426 597,426 594,424C593,423 591,422 589,422C588,422 582,422 576,422C564,421 561,420 561,415C561,410 564,409 577,409C590,409 595,408 597,404C597,403 597,394 597,384C597,374 597,365 597,363C598,360 602,358 604,359C608,360 608,363 608,383C608,410 607,409 625,409C636,409 637,409 638,411C643,418 638,422 626,421C620,421 615,421 614,421C608,423 608,422 608,496C608,565 608,565 606,566C603,569 602,568 599,566ZM882,292C872,287 871,286 869,275C868,270 866,262 866,258C865,255 864,248 863,244C863,241 862,236 861,235C860,232 854,230 852,231C849,231 842,245 840,253C837,261 833,269 829,270C828,270 825,269 821,267C817,266 814,264 813,264C809,263 808,258 810,253C811,251 813,245 815,241C817,236 819,231 820,230C821,228 823,224 824,221C824,218 826,213 828,211C829,209 831,204 831,200C832,197 834,193 835,190C837,188 839,184 839,181C840,178 842,174 843,172C844,171 846,166 847,162C851,149 854,148 876,157C902,167 913,175 918,186C927,203 915,229 897,233C891,234 889,236 888,240C887,242 890,260 894,272C900,294 897,299 882,292ZM319,288C317,286 315,282 313,277C302,252 299,245 292,230C289,225 287,220 287,219C287,218 285,214 283,210C281,205 279,201 279,201C279,200 277,197 276,194C272,188 271,182 274,179C275,177 289,171 292,171C295,171 299,179 309,203C311,208 315,214 316,218C318,222 320,226 321,228C322,231 323,235 325,238C327,240 328,245 329,247C330,249 331,253 332,255C334,257 335,260 336,262C337,265 338,268 340,270C344,277 342,282 334,286C326,290 323,291 319,288ZM404,256C402,255 400,251 399,244C398,240 396,232 395,226C393,220 391,213 390,209C390,206 389,201 387,199C386,197 385,191 384,186C383,182 381,174 379,168C372,144 373,139 388,136C392,135 397,134 400,133C404,132 411,130 416,129C420,128 427,126 430,125C437,123 440,125 443,132C447,139 447,142 440,145C434,148 424,151 417,152C408,154 406,156 407,163C409,177 410,179 422,177C427,176 432,174 435,174C445,170 450,172 454,181C456,189 455,190 442,195C436,196 429,198 426,199C418,201 416,204 418,210C421,223 426,230 431,229C461,220 465,220 469,228C471,233 472,235 470,239C468,243 464,244 446,248C438,250 429,252 425,254C419,256 407,258 404,256ZM722,242C704,240 696,236 686,224C669,204 671,163 691,136C706,117 737,112 765,125C777,131 779,135 771,145C766,151 763,152 757,148C731,131 709,143 704,176C702,188 703,201 706,206C712,216 725,222 741,221C755,220 759,223 757,231C755,242 746,245 722,242ZM529,230C527,228 526,226 525,200C524,171 522,146 521,130C519,111 520,110 541,109C575,107 591,109 600,115C612,126 614,145 603,157C598,163 598,164 602,167C613,175 616,182 616,195C615,210 607,220 591,226C576,231 533,234 529,230ZM887,210C898,200 896,191 880,183C872,179 868,181 865,189C864,192 863,196 862,198C859,203 860,206 864,209C872,215 881,216 887,210ZM578,206C581,205 587,198 588,194C589,191 587,187 583,183C579,178 575,177 564,177C553,178 552,178 552,192C552,207 553,209 566,208C572,207 577,207 578,206ZM575,152C586,147 585,137 575,131C570,129 554,129 551,132C547,136 549,151 553,155C556,157 569,156 575,152Z"/></symbol></svg>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:30;background:var(--br);border-bottom:2px solid var(--pt);display:flex;align-items:center;justify-content:space-between;padding:6px 24px;height:60px}
+nav .m{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 15px/1 var(--sans);font-stretch:115%;letter-spacing:.02em}
+nav .m svg{width:38px;height:46px}
+nav ul{display:flex;gap:28px;list-style:none;font:600 14px var(--sans)}
+nav ul a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav ul a:hover{border-color:var(--az)}
+@media(max-width:700px){nav{padding:6px 14px}nav .m b{display:none}nav ul{gap:16px;font-size:13px}}
+</style>
+<nav><a class="m" href="#inicio" aria-label="IEBCR, início"><svg><use href="#logo"/></svg><b>IEBCR II</b></a>
+<ul><li><a href="#cultos">Cultos</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#visita">Visita</a></li></ul></nav>
+
+<style>
+#inicio{min-height:100svh;padding:96px 0 48px;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
+.ln{display:block;overflow:hidden;padding-bottom:.07em}
+.ln>span{display:block;transform:translateY(108%);animation:sobe 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(2)>span{animation-delay:.14s;color:var(--az)}
+@keyframes sobe{to{transform:none}}
+.lead{max-width:30em;font-size:22px;line-height:1.45}
+.prox{margin:22px 0 28px;font:600 15px/1.4 var(--sans);padding-left:14px;border-left:4px solid var(--az)}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.capa{position:relative;aspect-ratio:4/5}
+.capa .bloco{position:absolute;inset:26px -26px -26px 26px;background:var(--az);clip-path:inset(100% 0 0 0);animation:abre 1.1s .3s cubic-bezier(.7,0,.2,1) forwards}
+.capa .fotocapa{position:absolute;inset:0;min-height:0;align-items:flex-start;clip-path:inset(100% 0 0 0);animation:abre 1.2s .6s cubic-bezier(.7,0,.2,1) forwards}
+.cartao{position:absolute;left:-34px;bottom:34px;z-index:2;background:var(--br);border:2px solid var(--pt);padding:16px 22px 18px;min-width:230px;opacity:0;transform:translateX(-24px);animation:entra .8s 1.5s cubic-bezier(.2,.8,.2,1) forwards}
+.cartao .cd{font:800 clamp(24px,2.6vw,34px)/1 var(--sans);font-stretch:112%;letter-spacing:-.02em;margin-top:8px}
+.cartao .ch{font:800 clamp(52px,6vw,84px)/.95 var(--sans);font-stretch:112%;letter-spacing:-.04em;color:var(--az);font-variant-numeric:tabular-nums}
+.cartao .cm{font:500 13px/1.4 var(--sans);margin-top:6px}
+@keyframes entra{to{opacity:1;transform:none}}
+@keyframes abre{to{clip-path:inset(0)}}
+.faixa{background:var(--az);color:#fff;overflow:hidden;border-block:2px solid var(--pt);white-space:nowrap}
+.trilho{display:inline-flex;animation:corre 32s linear infinite;padding:18px 0}
+.trilho span{font:800 clamp(22px,3vw,34px)/1 var(--sans);font-stretch:112%;padding-right:2.2rem}
+.trilho i{font-style:normal;opacity:.55;padding-right:2.2rem}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.capa{order:-1;aspect-ratio:16/10;max-height:36svh;margin:0 14px 14px 0}.capa .bloco{inset:14px -14px -14px 14px}.cartao{left:10px;bottom:10px;min-width:0;padding:10px 14px}.cartao .ch{font-size:44px}.cartao .cd{font-size:20px;margin-top:4px}.cartao .cm{display:none}#inicio{padding-top:84px}.lead{font-size:19px}}
+</style>
+<header id="inicio"><div class="w hero">
+  <div>
+    <p class="peq">Igreja Evangélica Baptista de Cristo Rei · II Setúbal</p>
+    <h1><span class="ln"><span>Nós somos</span></span><span class="ln"><span>igreja.</span></span></h1>
+    <p class="lead">Um lugar de paz e alegria para quem procura o amor de Deus. Junta-te a nós.</p>
+    <p class="prox" id="prox" aria-live="polite"></p>
+    <div class="acoes"><a class="btn az" href="#cultos">Ver horários</a><a class="btn" href="#visita">Como chegar</a></div>
+  </div>
+  <div class="capa" id="painel"><div class="bloco"></div><div class="foto fotocapa" id="fotocapa"><span>TEMPLATE · foto principal da igreja</span></div><div class="cartao" aria-live="polite"><p class="peq" id="cest">Próximo culto</p><p class="cd" id="cdia"></p><p class="ch" id="chora"></p><p class="cm">Rua das Andorinhas, 68 · Setúbal</p></div></div>
+</div></header>
+<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
+
+<style>
+#cultos{background:var(--pt);color:var(--br);padding:clamp(70px,10vw,130px) 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,60px)}
+.linha{display:grid;grid-template-columns:minmax(110px,170px) minmax(150px,1fr) 2fr auto;gap:18px;align-items:baseline;padding:22px 16px;border-top:1px solid rgba(255,255,255,.35);transition:background .25s}
+.linha:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.linha:hover{background:var(--az)}
+.linha .d{font:600 13px var(--sans);letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.linha time{font:800 clamp(40px,6vw,76px)/1 var(--sans);font-stretch:112%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.linha .n{font:500 clamp(20px,2.4vw,28px) var(--serif)}
+.linha em{font:700 12px var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;background:var(--az);padding:6px 10px;visibility:hidden}
+.linha:hover em{background:var(--br);color:var(--az)}
+.linha.ag em{visibility:visible}
+@media(max-width:760px){.linha{grid-template-columns:1fr auto;gap:2px 12px}.linha .d{grid-column:1/-1}.linha .n{grid-column:1}.linha em{grid-row:2;grid-column:2;align-self:center}}
+</style>
+<section id="cultos"><div class="w">
+  <div class="cab rev"><h2>Cultos e<br>encontros</h2><p class="peq">Todas as semanas<br>Rua das Andorinhas, 68</p></div>
+  <div id="horas" class="rev"></div>
+</div></section>
+
+<style>
+#quem{background:var(--az);color:#fff;padding:clamp(70px,10vw,130px) 0}
+.duas{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
+#quem h2{margin-bottom:28px}
+#quem p{font-size:22px;max-width:29em}
+#quem p+p{margin-top:16px}
+.vers{font:italic 400 clamp(30px,4.4vw,52px)/1.18 var(--serif);margin-top:38px;padding-top:22px;border-top:2px solid #fff}
+.vers small{display:block;font:700 13px var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;margin-top:10px}
+#quem .foto{background-color:rgba(255,255,255,.12);aspect-ratio:4/5}
+#quem .foto{background-image:linear-gradient(to top right,transparent calc(50% - .6px),rgba(255,255,255,.4) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(255,255,255,.4) 50%,transparent calc(50% + .6px))}
+@media(max-width:800px){.duas{grid-template-columns:1fr}}
+</style>
+<section id="quem"><div class="w duas">
+  <div class="rev">
+    <h2>Junta-te<br>a nós.</h2>
+    <p>A IEBCR II Setúbal dá as boas-vindas a quem procura o amor de Deus e mantém as portas abertas para todos os que querem conhecer Jesus.</p>
+    <p>Queremos ser, em Setúbal, uma força de esperança: um lugar de paz e alegria.</p>
+    <p class="vers">Alegrei-me quando me disseram: Vamos à Casa do Senhor.<small>Salmo 122:1</small></p>
+  </div>
+  <div class="foto rev"><span>TEMPLATE · foto da igreja, vertical</span></div>
+</div></section>
+
+<style>
+#agenda{padding:clamp(70px,10vw,130px) 0}
+.ag2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.cal{border:2px solid var(--pt);padding:20px}
+.cal header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal header h3{font-size:24px;letter-spacing:-.01em}
+.cal header button{width:40px;height:40px;border:2px solid var(--pt);background:none;font:700 18px var(--sans);cursor:pointer}
+.cal header button:hover{background:var(--pt);color:#fff}
+.grelha{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font:600 14px var(--sans)}
+.grelha small{font-size:12px;opacity:.55;padding:4px 0}
+.grelha button{aspect-ratio:1;border:0;background:none;font:inherit;color:inherit;cursor:pointer;position:relative}
+.grelha button:hover{background:var(--cz)}
+.grelha .fixo::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;background:var(--pt)}
+.grelha .ev{background:var(--az);color:#fff}.grelha .ev::after{background:#fff}
+.grelha .hoje{outline:2px solid var(--pt);outline-offset:-2px}
+.grelha .sel{background:var(--pt);color:#fff}.grelha .sel::after{background:#fff}
+#diaSel{margin-top:16px;padding-top:14px;border-top:2px solid var(--pt);font:500 16px/1.5 var(--sans);min-height:76px}
+.evento{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:20px 0;border-top:2px solid var(--pt)}
+.evento:last-child{border-bottom:2px solid var(--pt)}
+.evento .dt{font:800 54px/.9 var(--sans);font-stretch:112%;letter-spacing:-.03em;color:var(--az)}
+.evento .dt small{display:block;font:700 13px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--pt);margin-top:6px}
+.evento h3{font-size:30px;margin-bottom:4px}
+.evento p{font:500 15px var(--sans)}
+.ex{font:700 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--az);color:var(--az);padding:3px 6px;margin-left:6px}
+@media(max-width:800px){.ag2{grid-template-columns:1fr}.cal header h3{font-size:19px}}
+</style>
+<section id="agenda"><div class="w">
+  <div class="cab rev"><h2>Agenda</h2><p class="peq">Próximos encontros especiais<br>Eventos de exemplo</p></div>
+  <div class="ag2">
+    <div class="cal rev"><header><button id="ant" aria-label="Mês anterior">‹</button><h3 id="mes"></h3><button id="seg" aria-label="Mês seguinte">›</button></header><div class="grelha" id="grelha"></div><div id="diaSel" aria-live="polite"></div></div>
+    <div id="lista" class="rev"></div>
+  </div>
+</div></section>
+
+<style>
+#galeria{background:var(--pt);color:#fff;padding:clamp(70px,10vw,130px) 0}
+#galeria .foto{background-color:#1c1c1f;background-image:linear-gradient(to top right,transparent calc(50% - .6px),rgba(255,255,255,.2) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),rgba(255,255,255,.2) 50%,transparent calc(50% + .6px))}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,14vw,190px);gap:14px}
+.gal .foto{min-height:0}
+.gal>:nth-child(1){grid-column:span 7;grid-row:span 3}
+.gal>:nth-child(2){grid-column:span 5;grid-row:span 2}
+.gal>:nth-child(3){grid-column:span 5;grid-row:span 1}
+.gal>:nth-child(4){grid-column:span 4;grid-row:span 2}
+.gal>:nth-child(5){grid-column:span 4;grid-row:span 2}
+.gal>:nth-child(6){grid-column:span 4;grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal>*{grid-column:span 1!important;grid-row:span 2!important}.gal>:nth-child(1){grid-column:span 2!important;grid-row:span 3!important}}
+</style>
+<section id="galeria"><div class="w">
+  <div class="cab rev"><h2>Galeria</h2><p class="peq">Fotos da nossa comunidade</p></div>
+  <div class="gal rev" id="gal"></div>
+</div></section>
+
+<style>
+#visita{padding:clamp(70px,10vw,130px) 0}
+.vis{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,90px);align-items:end}
+.mor{font:800 clamp(30px,4.9vw,68px)/1 var(--sans);font-stretch:112%;letter-spacing:-.03em;margin:20px 0 26px}
+.mor span{color:var(--az)}
+.dados{font:500 17px/1.5 var(--sans)}
+.dados dt{font:700 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;margin-top:18px;opacity:.6}
+.dados dd a{border-bottom:2px solid var(--az);text-decoration:none}
+.ph{background:var(--cz);padding:2px 8px}
+@media(max-width:800px){.vis{grid-template-columns:1fr}}
+footer{background:var(--pt);color:#fff;padding:44px 0}
+footer .w{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+footer svg{width:84px;height:104px}
+footer p{font:500 14px/1.5 var(--sans)}
+</style>
+<section id="visita"><div class="w vis">
+  <div class="rev">
+    <p class="peq">É a tua primeira vez?</p>
+    <p class="mor">Rua das<br><span style="color:inherit;white-space:nowrap">Andorinhas, 68</span><br><span>Setúbal</span></p>
+    <div class="acoes"><a class="btn az" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+das+Andorinhas+68+2910-095+Set%C3%BAbal">Abrir no mapa</a><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a></div>
+  </div>
+  <dl class="dados rev">
+    <dt>Domingo</dt><dd>Oração 9:15 · EBD 10:00 · Culto 11:30</dd>
+    <dt>Quarta-feira</dt><dd>20:00</dd>
+    <dt>Código postal</dt><dd>2910-095 Setúbal</dd>
+    <dt>Contacto</dt><dd><span class="ph">TEMPLATE · telefone e email</span></dd>
+  </dl>
+</div></section>
+<footer><div class="w"><svg role="img" aria-label="IEBCR"><use href="#logo"/></svg><p>Igreja Evangélica Baptista de Cristo Rei<br>II Setúbal · @iebcr</p></div></footer>
+
+<script>
+/* ====== EDITAR AQUI ====== */
+const CULTOS=[
+ {dia:0,hora:'09:15',nome:'Oração'},
+ {dia:0,hora:'10:00',nome:'Escola Bíblica Dominical'},
+ {dia:0,hora:'11:30',nome:'Culto'},
+ {dia:3,hora:'20:00',nome:'Encontro de quarta-feira'}
+];
+const EVENTOS=[
+ {data:'2026-12-20',hora:'11:30',nome:'Culto de Natal'},
+ {data:'2026-12-31',hora:'22:00',nome:'Vigília de fim de ano'},
+ {data:'2027-01-03',hora:'11:30',nome:'Santa Ceia'},
+ {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'},
+ {data:'2027-02-13',hora:'18:00',nome:'Noite de louvor'}
+];
+/* Foto principal do topo: 'fotos/capa.jpg' */
+const FOTO_CAPA='';
+/* Para pôr fotos: ['fotos/1.jpg','fotos/2.jpg', ...] (até 6) */
+const GALERIA=[];
+/* ========================= */
+
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0'),chave=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const agoraPT=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));
+const DIAS=['Domingo','Segunda','Terça','Quarta-feira','Quinta','Sexta','Sábado'];
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+
+const fx=CULTOS.map(c=>'<span>'+DIAS[c.dia]+' '+c.hora+' '+c.nome+'</span><i>+</i>').join('');
+$('trilho').innerHTML=fx+fx+fx+fx;
+
+let ultimo=-1;
+$('horas').innerHTML=CULTOS.map((c,i)=>'<div class="linha" data-i="'+i+'"><span class="d">'+(ultimo!==c.dia?(ultimo=c.dia,DIAS[c.dia]):'')+'</span><time>'+c.hora+'</time><span class="n">'+c.nome+'</span><em></em></div>').join('');
+$('gal').innerHTML=[0,1,2,3,4,5].map(i=>'<div class="foto">'+(GALERIA[i]?'<img alt="Foto da igreja" src="'+GALERIA[i]+'">':'<span>TEMPLATE · foto '+(i+1)+'</span>')+'</div>').join('');
+
+function proximo(){
+ const n=agoraPT();
+ return CULTOS.map((c,i)=>{const [h,m]=c.hora.split(':'),s=new Date(n);s.setDate(n.getDate()+(c.dia-n.getDay()+7)%7);s.setHours(+h,+m,0,0);
+  if(n-s>80*6e4)s.setDate(s.getDate()+7);return{c,i,s}}).sort((a,b)=>a.s-b.s)[0];
+}
+function atualiza(){
+ const {c,i,s}=proximo(),v=Math.floor((s-agoraPT())/6e4);
+ let t;if(v<=0)t='A decorrer agora: '+c.nome;
+ else{const d=Math.floor(v/1440),h=Math.floor(v%1440/60),m=v%60;t='Próximo: '+c.nome+', '+DIAS[c.dia].toLowerCase()+' às '+c.hora+'. Faltam '+(d?d+(d>1?' dias ':' dia '):'')+(h?h+' h ':'')+(d?'':m+' min')}
+ $('prox').textContent=t.trim();
+ $('cest').textContent=v<=0?'A decorrer agora':'Próximo culto';$('cdia').textContent=v<=0?c.nome:DIAS[c.dia];$('chora').textContent=c.hora;
+ document.querySelectorAll('.linha').forEach(e=>{const sim=+e.dataset.i===i;e.classList.toggle('ag',sim);e.querySelector('em').textContent=sim?(v<=0?'A decorrer':'Próximo'):''});
+}
+atualiza();setInterval(atualiza,30000);
+if(FOTO_CAPA)$('fotocapa').innerHTML='<img alt="Foto da igreja" src="'+FOTO_CAPA+'">';
+
+const hoje=agoraPT();let ver=new Date(hoje.getFullYear(),hoje.getMonth(),1),sel=chave(hoje);
+const doDia=d=>[...CULTOS.filter(c=>c.dia===d.getDay()),...EVENTOS.filter(e=>e.data===chave(d))].sort((a,b)=>a.hora.localeCompare(b.hora));
+function calendario(){
+ $('mes').textContent=cap(ver.toLocaleDateString('pt-PT',{month:'long',year:'numeric'}));
+ const g=$('grelha');g.innerHTML=['S','T','Q','Q','S','S','D'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat((ver.getDay()+6)%7);
+ const total=new Date(ver.getFullYear(),ver.getMonth()+1,0).getDate();
+ for(let n=1;n<=total;n++){const d=new Date(ver.getFullYear(),ver.getMonth(),n),k=chave(d),b=document.createElement('button');b.textContent=n;
+  b.className=[CULTOS.some(c=>c.dia===d.getDay())&&'fixo',EVENTOS.some(e=>e.data===k)&&'ev',k===chave(hoje)&&'hoje',k===sel&&'sel'].filter(Boolean).join(' ');
+  b.setAttribute('aria-label',d.toLocaleDateString('pt-PT',{day:'numeric',month:'long'}));b.onclick=()=>{sel=k;calendario()};g.appendChild(b)}
+ const [a,m,d]=sel.split('-').map(Number),s=new Date(a,m-1,d),it=doDia(s);
+ $('diaSel').innerHTML='<strong>'+cap(s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</strong><br>'+(it.length?it.map(x=>x.hora+' · '+x.nome).join('<br>'):'Sem encontros neste dia.');
+}
+$('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').onclick=()=>{ver.setMonth(ver.getMonth()+1);calendario()};calendario();
+const fut=EVENTOS.filter(e=>e.data>=chave(hoje)).sort((a,b)=>a.data.localeCompare(b.data));
+$('lista').innerHTML=fut.length?fut.map(e=>{const d=new Date(e.data+'T12:00');return '<article class="evento"><div class="dt">'+d.getDate()+'<small>'+d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')+'</small></div><div><h3>'+e.nome+'<span class="ex">exemplo</span></h3><p>'+DIAS[d.getDay()]+' · '+e.hora+'</p></div></article>'}).join(''):'<p>Em breve anunciamos novos eventos.</p>';
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>800)addEventListener('scroll',()=>{if(scrollY<innerHeight)$('painel').style.transform='translateY('+scrollY*.07+'px)'},{passive:true});
+</script>
+</body>
+</html>
