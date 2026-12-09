@@ -41,11 +41,11 @@ nav .m svg{width:38px;height:46px}
 nav ul{display:flex;gap:28px;list-style:none;font:600 14px var(--sans)}
 nav ul a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav ul a:hover{border-color:var(--az)}
 .dir{display:flex;align-items:center;gap:22px}
-.tema{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--texto);background:none;color:var(--texto);cursor:pointer;transition:background .2s,color .2s}
-@media(hover:hover){.tema:hover{border-color:var(--azt);color:var(--azt)}}
+.tema{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--texto);cursor:pointer;transition:color .2s,transform .2s}
+@media(hover:hover){.tema:hover{color:var(--azt);transform:rotate(-12deg)}}
 .tema:focus:not(:focus-visible){outline:none}.tema:focus-visible{outline:2px solid var(--azt);outline-offset:2px}
 .tema{-webkit-tap-highlight-color:transparent}
-.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tema .sol,[data-tema=escuro] .tema .lua{display:none}[data-tema=escuro] .tema .sol{display:block}
 @media(max-width:700px){nav{padding:6px 14px}nav .m b{display:none}nav ul{gap:14px;font-size:13px}.dir{gap:10px}.tema{width:34px;height:34px}}
 @media(max-width:420px){nav{padding:6px 10px}nav ul{gap:11px;font-size:12px}}
