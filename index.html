@@ -389,12 +389,12 @@ if(document.fonts&&document.fonts.ready)tarefa(document.fonts.ready);
 function sai(){fim=1;h.classList.add('sai');setTimeout(function(){h.classList.add('pronto');scrollTo(0,0);setTimeout(function(){L&&L.remove()},300)},820)}
 var fraco=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(){var t=Date.now()-t0;
-var tempo=Math.min(.9,1-Math.pow(1-Math.min(t/2400,1),3));
+var x=Math.min(t/2800,1),tempo=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 var real=total?feitos/total:1;
-alvo=(feitos>=total||t>7000)?1:Math.min(.92,Math.max(tempo*.8,real*.92));
-mostra+=(alvo-mostra)*(fraco?1:.12);if(alvo-mostra<.004)mostra=alvo;
+alvo=t>9000?1:Math.min(tempo,real>=1?1:.92);
+mostra+=(alvo-mostra)*(fraco?1:.2);if(Math.abs(alvo-mostra)<.004)mostra=alvo;
 L.style.setProperty('--p',mostra);PC.textContent=Math.round(mostra*100)+'%';
-if(mostra>=1&&t>900){setTimeout(sai,250);return}
+if(mostra>=1&&t>=(fraco?600:2800)){setTimeout(sai,350);return}
 requestAnimationFrame(frame)}
 frame()})();
 </script>
