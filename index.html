@@ -250,7 +250,7 @@ footer .ph{background:rgba(255,255,255,.14);color:#fff}
   <div class="rev">
     <p class="peq">É a tua primeira vez?</p>
     <p class="mor">Rua das<br><span style="color:inherit;white-space:nowrap">Andorinhas, 68</span><br><span>Setúbal</span></p>
-    <div class="acoes"><a class="btn az" target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a></div>
+    <div class="acoes"><a class="btn az" target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a><a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@iebcrsetubal2644">YouTube</a></div>
   </div>
   <dl class="dados rev">
     <dt>Domingo</dt><dd>EBD 10:00 · Culto 11:30</dd>
@@ -269,7 +269,7 @@ footer .ph{background:rgba(255,255,255,.14);color:#fff}
   <div class="marca"><svg role="img" aria-label="IEBCR"><use href="#logo"/></svg><p>Igreja Evangélica Baptista<br>de Cristo Rei<br>II Setúbal</p></div>
   <div><h4>Visita</h4><p>Rua das Andorinhas, 68<br>2910-095 Setúbal</p><p style="margin-top:10px"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+das+Andorinhas+68+2910-095+Set%C3%BAbal">Abrir no mapa</a></p></div>
   <div><h4>Horários</h4><div id="rodhoras"></div></div>
-  <div><h4>Contacto</h4><p><span class="ph">TEMPLATE · contacto</span></p><ul style="margin-top:12px"><li><a target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a></li><li style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a></li></ul></div>
+  <div><h4>Contacto</h4><p><span class="ph">TEMPLATE · contacto</span></p><ul style="margin-top:12px"><li><a target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a></li><li style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a></li><li style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.youtube.com/@iebcrsetubal2644">YouTube</a></li></ul></div>
  </div>
  <div class="fim"><span>© 2026 IEBCR II Setúbal</span><a href="#inicio">Voltar ao topo ↑</a></div>
 </div></footer>
@@ -294,7 +294,7 @@ const ESPECIAIS=[
 /* Outros eventos: {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'} */
 const EVENTOS=[];
 /* Transmissão em direto dos cultos com live:true. url: ligação da live; onde: 'Facebook', 'YouTube'...; duracao: minutos que a live fica "a decorrer" */
-const LIVE={url:'',onde:'',duracao:90};
+const LIVE={url:'https://www.youtube.com/@iebcrsetubal2644/live',onde:'YouTube',canal:'https://www.youtube.com/@iebcrsetubal2644',duracao:90};
 /* Foto principal do topo: 'fotos/capa.jpg' */
 const FOTO_CAPA='';
 /* Para pôr fotos: ['fotos/1.jpg','fotos/2.jpg', ...] (até 6) */
@@ -355,7 +355,7 @@ function renderLive(){
  if(!px){el.innerHTML='';el.hidden=true;return}
  el.hidden=false;el.classList.toggle('on-air',px.agora);
  const k=chave(px.s),esp=ESPECIAIS.some(e=>e.data===k),dia=cap(px.s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}));
- const btn=LIVE.url?'<a class="btn az" target="_blank" rel="noopener" href="'+LIVE.url+'">'+(px.agora?'Ver agora':'Ver em direto')+(LIVE.onde?' no '+LIVE.onde:'')+'</a>':'<span class="ph">TEMPLATE · link da transmissão</span>';
+ const btn=LIVE.url?'<a class="btn az" target="_blank" rel="noopener" href="'+LIVE.url+'">'+(px.agora?'Ver agora':'Ver em direto')+(LIVE.onde?' no '+LIVE.onde:'')+'</a>'+(LIVE.canal?'<a class="lc" target="_blank" rel="noopener" href="'+LIVE.canal+'">Ver o canal</a>':''):'<span class="ph">TEMPLATE · link da transmissão</span>';
  el.innerHTML='<div><p class="lt"><i></i>'+(px.agora?'A transmitir agora':'Em direto')+'</p><h3>'+(px.agora?px.c.nome:(esp?px.c.nome+' em direto':'Acompanha o culto online'))+'</h3><p>'+(px.agora?dia+' · '+px.c.hora:'Próxima transmissão: '+dia+', '+px.c.hora+(esp?'':' · '+px.c.nome))+'</p>'+(lvTxt()&&!px.agora?'<p style="opacity:.7;margin-top:4px">'+lvTxt()+'.</p>':'')+'</div><div class="ac">'+btn+'</div>';
 }
 function atualiza(){
@@ -500,11 +500,12 @@ if(!rm&&cp&&matchMedia('(hover:hover) and (pointer:fine)').matches){var r;addEve
 })();
 </script>
 <style id="live-css">
-#live{border:2px solid var(--texto);padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+#live{border:2px solid rgba(255,255,255,.4);padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
 #live .lt{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--azt);display:flex;align-items:center;gap:10px}
 #live .lt i{display:inline-block;width:9px;height:9px;background:var(--az);animation:ponto 2s ease-out infinite}
 #live h3{font:800 clamp(24px,3.2vw,38px)/1.05 var(--sans);font-stretch:112%;letter-spacing:-.025em;margin:10px 0 8px}
 #live p{font:500 16px/1.5 var(--sans)}
+#live .lc{font:600 14px var(--sans);text-decoration:none;border-bottom:2px solid var(--az);color:inherit}
 #live .ac{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #live.on-air{background:var(--az);border-color:var(--az);color:#fff}
 #live.on-air .lt{color:#fff}#live.on-air .lt i{background:#fff;box-shadow:0 0 0 0 #fff}
