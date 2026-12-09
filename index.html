@@ -436,5 +436,47 @@ frame()})();
 :root[data-tema=escuro] .mapa iframe{filter:invert(.92) hue-rotate(180deg) saturate(.8)}
 .mapa .acoes{margin-top:16px}
 </style>
+<style id="vida">
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--az);transform:scaleX(0);transform-origin:left;z-index:40;pointer-events:none}
+nav ul a.ativo{border-color:var(--az)}
+@media (prefers-reduced-motion:no-preference){
+.capa .bloco{animation:abre 1.1s .3s cubic-bezier(.7,0,.2,1) forwards,flutua 9s 1.6s ease-in-out infinite alternate}
+.cartao{animation:entra .8s 1.5s cubic-bezier(.2,.8,.2,1) forwards,flutua2 7s 2.4s ease-in-out infinite alternate}
+@keyframes flutua{to{translate:12px -12px}}
+@keyframes flutua2{to{translate:0 -9px}}
+.fotocapa{translate:calc(var(--mx,0)*-10px) calc(var(--my,0)*-8px);transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.prox::before{content:"";display:inline-block;width:8px;height:8px;background:var(--az);margin-right:10px;vertical-align:1px;animation:ponto 2.2s ease-out infinite}
+@keyframes ponto{0%{box-shadow:0 0 0 0 var(--az)}70%,100%{box-shadow:0 0 0 9px transparent}}
+.faixa:hover .trilho{animation-play-state:paused}
+.btn:hover{translate:-2px -2px;box-shadow:4px 4px 0 var(--az)}
+.btn.az:hover{box-shadow:4px 4px 0 var(--texto)}
+.btn{transition:background .2s,color .2s,translate .2s,box-shadow .2s}
+nav .m svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+nav .m:hover svg{transform:rotate(-10deg) scale(1.07)}
+.evento{transition:padding-left .3s cubic-bezier(.2,.8,.2,1)}
+.evento:hover{padding-left:10px}
+.evento h3{transition:color .25s}.evento:hover h3{color:var(--azt)}
+.min article,.gal>*{transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.min article:hover,.gal>*:hover{translate:0 -5px}
+.min .foto img,.gal .foto img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.min .foto,.gal .foto{overflow:hidden}
+.min .foto:hover img,.gal .foto:hover img{transform:scale(1.06)}
+.js .escal>*{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),translate .35s cubic-bezier(.2,.8,.2,1),padding-left .3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*70ms),calc(var(--i,0)*70ms),0s,0s}
+.js .escal.on>*{opacity:1;transform:none}
+}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<script>
+(function(){var h=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var pg=document.getElementById('prog');function sc(){var m=h.scrollHeight-innerHeight;pg.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+var links={};document.querySelectorAll('nav ul a').forEach(function(a){links[a.getAttribute('href')]=a});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('ativo');var l=links['#'+e.target.id];l&&l.classList.add('ativo')}})},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(links).forEach(function(k){var s=document.querySelector(k);s&&so.observe(s)});
+if(!rm){document.querySelectorAll('#mins,#gal,#lista,#horas').forEach(function(c){c.classList.add('escal');[].forEach.call(c.children,function(x,i){x.style.setProperty('--i',i)})})}
+var cp=document.getElementById('painel');
+if(!rm&&cp&&matchMedia('(hover:hover) and (pointer:fine)').matches){var r;addEventListener('mousemove',function(e){if(r)return;r=requestAnimationFrame(function(){r=0;if(scrollY>innerHeight)return;cp.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);cp.style.setProperty('--my',(e.clientY/innerHeight-.5)*2)})},{passive:true})}
+})();
+</script>
 </body>
 </html>
