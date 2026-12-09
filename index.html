@@ -342,9 +342,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>800)addEv
 /* Responsivo: janelas extra */
 html,body{overflow-x:clip}
 @media(min-width:1500px){.w{max-width:1320px}.lead{font-size:24px}h2{font-size:clamp(40px,5.6vw,104px)}}
-@media(min-width:1900px){.w{max-width:1560px}h1{font-size:clamp(150px,8.4vw,200px)}.lead{font-size:26px}.prox{font-size:17px}.cartao .ch{font-size:96px}.cartao .cd{font-size:38px}}
-@media(min-width:2400px){.w{max-width:1900px}h1{font-size:clamp(190px,7.4vw,250px)}.lead{font-size:30px}h2{font-size:clamp(100px,4.4vw,130px)}}
+@media(min-width:1900px){.w{max-width:1560px}h1{font-size:min(clamp(150px,8.4vw,200px),17.5vh)}.lead{font-size:26px}.prox{font-size:17px}.cartao .ch{font-size:96px}.cartao .cd{font-size:38px}}
+@media(min-width:2400px){.w{max-width:1900px}h1{font-size:min(clamp(190px,7.4vw,250px),17.5vh)}.lead{font-size:30px}h2{font-size:clamp(100px,4.4vw,130px)}}
 @media(min-width:801px) and (max-width:1000px){.cartao{left:-22px;padding:12px 16px 14px;min-width:0}.cartao .cm{display:none}.capa .bloco{inset:20px -20px -20px 20px}}
+@media(min-width:801px){h1{font-size:min(clamp(58px,10.6vw,158px),17.5vh);margin:14px 0 22px}.capa{width:min(100%,calc((100svh - 190px)*.8));justify-self:end}}
+@media(min-width:1900px){h1{font-size:min(clamp(150px,8.4vw,200px),17.5vh)}}
+@media(min-width:2400px){h1{font-size:min(clamp(190px,7.4vw,250px),17.5vh)}}
 @media(max-width:600px){.w{padding:0 18px}.btn{padding:15px 20px}}
 @media(max-width:360px){h1{font-size:52px}.lead{font-size:17px}.acoes{gap:10px}.btn{padding:14px 16px;font-size:14px}.cartao .ch{font-size:38px}.cartao .cd{font-size:17px}}
 @media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
