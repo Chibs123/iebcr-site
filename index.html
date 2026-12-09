@@ -42,7 +42,9 @@ nav ul{display:flex;gap:28px;list-style:none;font:600 14px var(--sans)}
 nav ul a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav ul a:hover{border-color:var(--az)}
 .dir{display:flex;align-items:center;gap:22px}
 .tema{width:40px;height:40px;display:grid;place-items:center;border:2px solid var(--texto);background:none;color:var(--texto);cursor:pointer;transition:background .2s,color .2s}
-.tema:hover{background:var(--texto);color:var(--fundo)}
+@media(hover:hover){.tema:hover{border-color:var(--azt);color:var(--azt)}}
+.tema:focus:not(:focus-visible){outline:none}.tema:focus-visible{outline:2px solid var(--azt);outline-offset:2px}
+.tema{-webkit-tap-highlight-color:transparent}
 .tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tema .sol,[data-tema=escuro] .tema .lua{display:none}[data-tema=escuro] .tema .sol{display:block}
 @media(max-width:700px){nav{padding:6px 14px}nav .m b{display:none}nav ul{gap:14px;font-size:13px}.dir{gap:10px}.tema{width:34px;height:34px}}
@@ -263,7 +265,7 @@ document.documentElement.classList.add('js');
 const btnT=document.getElementById('tema');
 function aplicaTema(t,gravar){document.documentElement.dataset.tema=t;btnT.setAttribute('aria-pressed',t==='escuro');btnT.setAttribute('aria-label',t==='escuro'?'Mudar para modo claro':'Mudar para modo escuro');if(gravar){try{localStorage.setItem('iebcr-tema',t)}catch(e){}}}
 aplicaTema(document.documentElement.dataset.tema,false);
-btnT.onclick=()=>aplicaTema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);
+btnT.onclick=()=>{aplicaTema(document.documentElement.dataset.tema==='escuro'?'claro':'escuro',true);btnT.blur()};
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0'),chave=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const agoraPT=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));
 const DIAS=['Domingo','Segunda','Terça','Quarta-feira','Quinta','Sexta','Sábado'];
