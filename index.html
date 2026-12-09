@@ -95,10 +95,14 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .linha:hover em{background:var(--br);color:var(--az)}
 .linha.ag em{visibility:visible}
 @media(max-width:760px){.linha{grid-template-columns:1fr auto;gap:2px 12px}.linha .d{grid-column:1/-1}.linha .n{grid-column:1}.linha em{grid-row:2;grid-column:2;align-self:center}}
+#avisos:not(:empty){margin-top:36px;border-left:4px solid var(--az);padding-left:20px;font:500 16px/1.5 var(--sans);max-width:640px}
+#avisos h3{font-size:22px;margin-bottom:12px}#avisos p+p{margin-top:8px}
+.pz{display:block;margin-top:8px;font:600 13px/1.4 var(--sans);color:var(--az)}
 </style>
 <section id="cultos"><div class="w">
   <div class="cab rev"><h2>Cultos e<br>encontros</h2><p class="peq">Todas as semanas<br>Rua das Andorinhas, 68</p></div>
   <div id="horas" class="rev"></div>
+  <div id="avisos" class="rev"></div>
 </div></section>
 
 <style>
@@ -150,7 +154,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 @media(max-width:800px){.ag2{grid-template-columns:1fr}.cal header h3{font-size:19px}}
 </style>
 <section id="agenda"><div class="w">
-  <div class="cab rev"><h2>Agenda</h2><p class="peq">Encontros fixos<br>de cada semana</p></div>
+  <div class="cab rev"><h2>Agenda</h2><p class="peq">Encontros da semana<br>e datas especiais</p></div>
   <div class="ag2">
     <div class="cal rev"><header><button id="ant" aria-label="Mês anterior">‹</button><h3 id="mes"></h3><button id="seg" aria-label="Mês seguinte">›</button></header><div class="grelha" id="grelha"></div><div id="diaSel" aria-live="polite"></div></div>
     <div id="lista" class="rev"></div>
@@ -212,9 +216,18 @@ const CULTOS=[
  {dia:0,hora:'11:30',nome:'Culto'},
  {dia:3,hora:'20:00',nome:'Culto de oração'}
 ];
-const EVENTOS=[
- /* Eventos especiais, por exemplo: {data:'2027-01-03',hora:'11:30',nome:'Santa Ceia'} */
+/* Pausas: o encontro não se realiza entre 'de' e 'ate' (inclusive) */
+const PAUSAS=[
+ {nome:'Escola Bíblica Dominical',de:'2026-12-14',ate:'2027-01-09',ultima:'13 de dezembro',volta:'10 de janeiro'},
+ {nome:'Culto de oração',de:'2026-12-17',ate:'2027-01-05',ultima:'16 de dezembro',volta:'6 de janeiro'}
 ];
+/* Dias com horário diferente: substitui o horário normal desse dia */
+const ESPECIAIS=[
+ {data:'2026-12-20',titulo:'Culto à tarde e confraternização',itens:[{hora:'17:00',nome:'Culto'},{hora:'18:30',nome:'Confraternização'}]},
+ {data:'2026-12-27',titulo:'Culto mais cedo',itens:[{hora:'11:00',nome:'Culto'}]}
+];
+/* Outros eventos: {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'} */
+const EVENTOS=[];
 /* Foto principal do topo: 'fotos/capa.jpg' */
 const FOTO_CAPA='';
 /* Para pôr fotos: ['fotos/1.jpg','fotos/2.jpg', ...] (até 6) */
@@ -226,46 +239,70 @@ const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0'),chave=d=
 const agoraPT=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Lisbon'}));
 const DIAS=['Domingo','Segunda','Terça','Quarta-feira','Quinta','Sexta','Sábado'];
 const cap=t=>t[0].toUpperCase()+t.slice(1);
+const doChave=k=>{const [a,m,d]=k.split('-').map(Number);return new Date(a,m-1,d)};
+const longa=k=>doChave(k).toLocaleDateString('pt-PT',{day:'numeric',month:'long'});
+
+const doDia=d=>{
+ const k=chave(d),esp=ESPECIAIS.find(e=>e.data===k);
+ const base=esp?esp.itens:CULTOS.filter(c=>c.dia===d.getDay()&&!PAUSAS.some(p=>p.nome===c.nome&&k>=p.de&&k<=p.ate));
+ return [...base,...EVENTOS.filter(e=>e.data===k)].sort((a,b)=>a.hora.localeCompare(b.hora));
+};
 
 const fx=CULTOS.map(c=>'<span>'+DIAS[c.dia]+' '+c.hora+' '+c.nome+'</span><i>+</i>').join('');
 $('trilho').innerHTML=fx+fx+fx+fx;
 
 let ultimo=-1;
 $('horas').innerHTML=CULTOS.map((c,i)=>'<div class="linha" data-i="'+i+'"><span class="d">'+(ultimo!==c.dia?(ultimo=c.dia,DIAS[c.dia]):'')+'</span><time>'+c.hora+'</time><span class="n">'+c.nome+'</span><em></em></div>').join('');
+const hojeK=chave(agoraPT());
+const avisos=[...PAUSAS.filter(p=>p.ate>=hojeK).map(p=>'<p><b>'+p.nome+'</b>: última a '+p.ultima+'; regressa a '+p.volta+'.</p>'),
+ ...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>'<p><b>'+cap(doChave(e.data).toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</b>: '+e.itens.map(i=>i.nome.toLowerCase()+' às '+i.hora).join(', ')+'.</p>')];
+$('avisos').innerHTML=avisos.length?'<h3>Natal e fim de ano</h3>'+avisos.join(''):'';
 $('gal').innerHTML=[0,1,2,3,4,5].map(i=>'<div class="foto">'+(GALERIA[i]?'<img alt="Foto da igreja" src="'+GALERIA[i]+'">':'<span>TEMPLATE · foto '+(i+1)+'</span>')+'</div>').join('');
 
 function proximo(){
  const n=agoraPT();
- return CULTOS.map((c,i)=>{const [h,m]=c.hora.split(':'),s=new Date(n);s.setDate(n.getDate()+(c.dia-n.getDay()+7)%7);s.setHours(+h,+m,0,0);
-  if(n-s>80*6e4)s.setDate(s.getDate()+7);return{c,i,s}}).sort((a,b)=>a.s-b.s)[0];
+ for(let off=0;off<120;off++){
+  const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+off);
+  for(const c of doDia(d)){const [h,m]=c.hora.split(':'),s=new Date(d);s.setHours(+h,+m,0,0);if(n-s<=80*6e4)return{c,s}}
+ }
+ return null;
 }
 function atualiza(){
- const {c,i,s}=proximo(),v=Math.floor((s-agoraPT())/6e4);
+ const px=proximo();
+ if(!px){$('prox').textContent='';$('cdia').textContent='Em breve';$('chora').textContent='';return}
+ const {c,s}=px,v=Math.floor((s-agoraPT())/6e4),esp=ESPECIAIS.some(e=>e.data===chave(s)),longe=v>=7*1440;
+ const dia=DIAS[s.getDay()].toLowerCase()+((esp||longe)?', '+longa(chave(s)):'');
  let t;if(v<=0)t='A decorrer agora: '+c.nome;
- else{const d=Math.floor(v/1440),h=Math.floor(v%1440/60),m=v%60;t='Próximo: '+c.nome+', '+DIAS[c.dia].toLowerCase()+' às '+c.hora+'. Faltam '+(d?d+(d>1?' dias ':' dia '):'')+(h?h+' h ':'')+(d?'':m+' min')}
+ else{const d=Math.floor(v/1440),h=Math.floor(v%1440/60),m=v%60;t='Próximo: '+c.nome+', '+dia+' às '+c.hora+'. Faltam '+(d?d+(d>1?' dias ':' dia '):'')+(h?h+' h ':'')+(d?'':m+' min')}
  $('prox').textContent=t.trim();
- $('cest').textContent=v<=0?'A decorrer agora':'Próximo culto';$('cdia').textContent=v<=0?c.nome:DIAS[c.dia];$('chora').textContent=c.hora;
+ $('cest').textContent=v<=0?'A decorrer agora':'Próximo '+(c.nome==='Culto'||c.nome.startsWith('Culto ')?'culto':'encontro');
+ $('cdia').textContent=v<=0?c.nome:DIAS[s.getDay()]+((esp||longe)?' '+s.getDate()+' '+s.toLocaleDateString('pt-PT',{month:'short'}).replace('.',''):'');$('chora').textContent=c.hora;
+ const i=esp?-1:CULTOS.findIndex(x=>x.dia===s.getDay()&&x.hora===c.hora&&x.nome===c.nome);
  document.querySelectorAll('.linha').forEach(e=>{const sim=+e.dataset.i===i;e.classList.toggle('ag',sim);e.querySelector('em').textContent=sim?(v<=0?'A decorrer':'Próximo'):''});
 }
 atualiza();setInterval(atualiza,30000);
 if(FOTO_CAPA)$('fotocapa').innerHTML='<img alt="Foto da igreja" src="'+FOTO_CAPA+'">';
 
 const hoje=agoraPT();let ver=new Date(hoje.getFullYear(),hoje.getMonth(),1),sel=chave(hoje);
-const doDia=d=>[...CULTOS.filter(c=>c.dia===d.getDay()),...EVENTOS.filter(e=>e.data===chave(d))].sort((a,b)=>a.hora.localeCompare(b.hora));
 function calendario(){
  $('mes').textContent=cap(ver.toLocaleDateString('pt-PT',{month:'long',year:'numeric'}));
  const g=$('grelha');g.innerHTML=['S','T','Q','Q','S','S','D'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat((ver.getDay()+6)%7);
  const total=new Date(ver.getFullYear(),ver.getMonth()+1,0).getDate();
- for(let n=1;n<=total;n++){const d=new Date(ver.getFullYear(),ver.getMonth(),n),k=chave(d),b=document.createElement('button');b.textContent=n;
-  b.className=[CULTOS.some(c=>c.dia===d.getDay())&&'fixo',EVENTOS.some(e=>e.data===k)&&'ev',k===chave(hoje)&&'hoje',k===sel&&'sel'].filter(Boolean).join(' ');
+ for(let n=1;n<=total;n++){const d=new Date(ver.getFullYear(),ver.getMonth(),n),k=chave(d),b=document.createElement('button'),especial=ESPECIAIS.some(e=>e.data===k)||EVENTOS.some(e=>e.data===k);b.textContent=n;
+  b.className=[doDia(d).length&&!especial&&'fixo',especial&&'ev',k===chave(hoje)&&'hoje',k===sel&&'sel'].filter(Boolean).join(' ');
   b.setAttribute('aria-label',d.toLocaleDateString('pt-PT',{day:'numeric',month:'long'}));b.onclick=()=>{sel=k;calendario()};g.appendChild(b)}
- const [a,m,d]=sel.split('-').map(Number),s=new Date(a,m-1,d),it=doDia(s);
+ const s=doChave(sel),it=doDia(s);
  $('diaSel').innerHTML='<strong>'+cap(s.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'}))+'</strong><br>'+(it.length?it.map(x=>x.hora+' · '+x.nome).join('<br>'):'Sem encontros neste dia.');
 }
 $('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').onclick=()=>{ver.setMonth(ver.getMonth()+1);calendario()};calendario();
-const fut=EVENTOS.filter(e=>e.data>=chave(hoje)).sort((a,b)=>a.data.localeCompare(b.data));
-const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);return '<article class="evento"><div class="dt sem">'+DIAS[d].slice(0,3).toUpperCase()+'<small>Semanal</small></div><div><h3>'+DIAS[d]+'</h3><p>'+it.map(c=>c.hora+' · '+c.nome).join('<br>')+'</p></div></article>'}).join('');
-$('lista').innerHTML=fixos+fut.map(e=>{const d=new Date(e.data+'T12:00');return '<article class="evento"><div class="dt">'+d.getDate()+'<small>'+d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')+'</small></div><div><h3>'+e.nome+'</h3><p>'+DIAS[d.getDay()]+' · '+e.hora+'</p></div></article>'}).join('');
+const cartao=(dt,tit,corpo)=>'<article class="evento"><div class="dt'+(dt.sem?' sem':'')+'">'+dt.t+'<small>'+dt.s+'</small></div><div><h3>'+tit+'</h3><p>'+corpo+'</p></div></article>';
+const dataCartao=k=>{const d=doChave(k);return{t:d.getDate(),s:d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')}};
+const especiais=[...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.titulo,corpo:e.itens.map(i=>i.hora+' · '+i.nome).join('<br>')})),
+ ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora}))].sort((a,b)=>a.k.localeCompare(b.k));
+const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);
+ const pz=it.map(c=>PAUSAS.find(p=>p.nome===c.nome&&p.ate>=hojeK)).filter(Boolean).map(p=>'<small class="pz">'+p.nome+': última a '+p.ultima+', regressa a '+p.volta+'</small>').join('');
+ return cartao({sem:1,t:DIAS[d].slice(0,3).toUpperCase(),s:'Semanal'},DIAS[d],it.map(c=>c.hora+' · '+c.nome).join('<br>')+pz)}).join('');
+$('lista').innerHTML=especiais.map(e=>cartao(dataCartao(e.k),e.tit,e.corpo)).join('')+fixos;
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(e=>io.observe(e));
