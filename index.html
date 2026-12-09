@@ -338,5 +338,23 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rev').forEach(e=>io.observe(e));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerWidth>800)addEventListener('scroll',()=>{if(scrollY<innerHeight)$('painel').style.transform='translateY('+scrollY*.07+'px)'},{passive:true});
 </script>
+<style id="resp">
+/* Responsivo: janelas extra */
+html,body{overflow-x:clip}
+@media(min-width:1500px){.w{max-width:1320px}.lead{font-size:24px}h2{font-size:clamp(40px,5.6vw,104px)}}
+@media(min-width:1900px){.w{max-width:1560px}h1{font-size:clamp(150px,8.4vw,200px)}.lead{font-size:26px}.prox{font-size:17px}.cartao .ch{font-size:96px}.cartao .cd{font-size:38px}}
+@media(min-width:2400px){.w{max-width:1900px}h1{font-size:clamp(190px,7.4vw,250px)}.lead{font-size:30px}h2{font-size:clamp(100px,4.4vw,130px)}}
+@media(min-width:801px) and (max-width:1000px){.cartao{left:-22px;padding:12px 16px 14px;min-width:0}.cartao .cm{display:none}.capa .bloco{inset:20px -20px -20px 20px}}
+@media(max-width:600px){.w{padding:0 18px}.btn{padding:15px 20px}}
+@media(max-width:360px){h1{font-size:52px}.lead{font-size:17px}.acoes{gap:10px}.btn{padding:14px 16px;font-size:14px}.cartao .ch{font-size:38px}.cartao .cd{font-size:17px}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+#inicio{min-height:0;padding:68px 0 28px}
+.hero{grid-template-columns:1.2fr 1fr;gap:28px}
+.capa{order:0;aspect-ratio:4/3;max-height:none;margin:0 14px 14px 0}
+h1{font-size:clamp(40px,8.4vw,68px);margin:8px 0 14px}
+.lead{font-size:16px}.prox{margin:12px 0 16px;font-size:13px}.btn{padding:11px 16px;font-size:14px}
+.cartao{left:-14px;bottom:10px;padding:8px 12px}.cartao .ch{font-size:34px}.cartao .cd{font-size:15px}.cartao .cm{display:none}
+}
+</style>
 </body>
 </html>
