@@ -189,10 +189,19 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 .dados dd a{border-bottom:2px solid var(--az);text-decoration:none}
 .ph{background:var(--cz);padding:2px 8px}
 @media(max-width:800px){.vis{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--pt);color:#fff;padding:44px 0}
-footer .w{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-footer svg{width:84px;height:104px}
-footer p{font:500 14px/1.5 var(--sans)}
+footer{background:var(--pt);color:#fff;padding:70px 0 26px}
+.rod{display:grid;grid-template-columns:1.2fr 1fr 1.2fr 1fr;gap:40px}
+.rod .marca{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.rod svg{width:96px;height:119px}
+.rod h4{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9fb4ff;margin-bottom:14px}
+.rod p,.rod li,.rod div{font:500 15px/1.6 var(--sans)}
+.rod ul{list-style:none}
+.rod a{text-decoration:none;border-bottom:2px solid var(--az);padding-bottom:1px}.rod a:hover{background:var(--az)}
+.dh{display:block;margin-bottom:12px}.dh b{font-weight:700}
+footer .ph{background:rgba(255,255,255,.14);color:#fff}
+.fim{margin-top:54px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 13px var(--sans)}
+.fim a{text-decoration:none;border:0}
+@media(max-width:800px){.rod{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}.rod .marca{grid-column:1/-1;flex-direction:row;align-items:center}.rod svg{width:70px;height:87px}}
 </style>
 <section id="visita"><div class="w vis">
   <div class="rev">
@@ -204,10 +213,18 @@ footer p{font:500 14px/1.5 var(--sans)}
     <dt>Domingo</dt><dd>EBD 10:00 · Culto 11:30</dd>
     <dt>Quarta-feira</dt><dd>Reunião de oração · 20:00</dd>
     <dt>Código postal</dt><dd>2910-095 Setúbal</dd>
-    <dt>Contacto</dt><dd><a href="tel:+351926195152">+351 926 195 152</a><br><a href="mailto:iebcr.iisetubal@gmail.com">iebcr.iisetubal@gmail.com</a></dd>
+    <dt>Contacto</dt><dd><span class="ph">TEMPLATE · contacto</span></dd>
   </dl>
 </div></section>
-<footer><div class="w"><svg role="img" aria-label="IEBCR"><use href="#logo"/></svg><p>Igreja Evangélica Baptista de Cristo Rei<br>II Setúbal · @iebcr</p></div></footer>
+<footer><div class="w">
+ <div class="rod">
+  <div class="marca"><svg role="img" aria-label="IEBCR"><use href="#logo"/></svg><p>Igreja Evangélica Baptista<br>de Cristo Rei<br>II Setúbal</p></div>
+  <div><h4>Visita</h4><p>Rua das Andorinhas, 68<br>2910-095 Setúbal</p><p style="margin-top:10px"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+das+Andorinhas+68+2910-095+Set%C3%BAbal">Abrir no mapa</a></p></div>
+  <div><h4>Horários</h4><div id="rodhoras"></div></div>
+  <div><h4>Contacto</h4><p><span class="ph">TEMPLATE · contacto</span></p><ul style="margin-top:12px"><li><a target="_blank" rel="noopener" href="https://www.instagram.com/iebcr/">Instagram</a></li><li style="margin-top:6px"><a target="_blank" rel="noopener" href="https://www.facebook.com/people/Igreja-Evang%C3%A9lica-Baptista-de-Cristo-Rei-II-Set%C3%BAbal/100069830144218/">Facebook</a></li></ul></div>
+ </div>
+ <div class="fim"><span>© 2026 IEBCR II Setúbal</span><a href="#inicio">Voltar ao topo ↑</a></div>
+</div></footer>
 
 <script>
 /* ====== EDITAR AQUI ====== */
@@ -250,6 +267,7 @@ const doDia=d=>{
 
 const fx=CULTOS.map(c=>'<span>'+DIAS[c.dia]+' '+c.hora+' '+c.nome+'</span><i>+</i>').join('');
 $('trilho').innerHTML=fx+fx+fx+fx;
+$('rodhoras').innerHTML=[0,3].map(d=>'<span class="dh"><b>'+DIAS[d]+'</b><br>'+CULTOS.filter(c=>c.dia===d).map(c=>c.hora+' · '+c.nome).join('<br>')+'</span>').join('');
 
 let ultimo=-1;
 $('horas').innerHTML=CULTOS.map((c,i)=>'<div class="linha" data-i="'+i+'"><span class="d">'+(ultimo!==c.dia?(ultimo=c.dia,DIAS[c.dia]):'')+'</span><time>'+c.hora+'</time><span class="n">'+c.nome+'</span><em></em></div>').join('');
