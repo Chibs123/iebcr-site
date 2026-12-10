@@ -212,7 +212,7 @@ h1{font-size:clamp(58px,10.6vw,158px);margin:14px 0 26px}
 @media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal>*{grid-column:span 1!important;grid-row:span 2!important}.gal>:nth-child(1){grid-column:span 2!important;grid-row:span 3!important}}
 </style>
 <section id="insta"><div class="w">
-  <div class="cab rev"><h2>Do Instagram</h2><p class="peq"><a href="https://www.instagram.com/iebcr/" target="_blank" rel="noopener">@iebcr · Ver todos</a></p></div>
+  <div class="cab rev"><h2>Novidades</h2><p class="peq"><a href="https://www.instagram.com/iebcr/" target="_blank" rel="noopener">@iebcr · Ver todos</a></p></div>
   <div class="posts rev" id="posts"></div>
 </div></section>
 
@@ -402,7 +402,7 @@ $('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').oncl
 const cartao=(dt,tit,corpo)=>'<article class="evento"><div class="dt'+(dt.sem?' sem':'')+'">'+dt.t+'<small>'+dt.s+'</small></div><div><h3>'+tit+'</h3><p>'+corpo+'</p></div></article>';
 const dataCartao=k=>{const d=doChave(k);return{t:d.getDate(),s:d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')}};
 const especiais=[...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.titulo,corpo:e.itens.map(i=>i.hora+' · '+i.nome+(i.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')})),
- ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora+(e.ig?'<span class="live-tag ig-tag">Do Instagram</span>':'')}))].sort((a,b)=>a.k.localeCompare(b.k));
+ ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora+(e.ig?'<span class="live-tag ig-tag">Novidade</span>':'')}))].sort((a,b)=>a.k.localeCompare(b.k));
 const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);
  const pz=it.map(c=>PAUSAS.find(p=>p.nome===c.nome&&p.ate>=hojeK)).filter(Boolean).map(p=>'<small class="pz">'+p.nome+': última a '+p.ultima+', regressa a '+p.volta+'</small>').join('');
  return cartao({sem:1,t:DIAS[d].slice(0,3).toUpperCase(),s:'Semanal'},DIAS[d],it.map(c=>c.hora+' · '+c.nome+(c.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')+pz)}).join('');
