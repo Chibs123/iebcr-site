@@ -279,6 +279,7 @@ footer .ph{background:rgba(255,255,255,.14);color:#fff}
  <div class="fim"><span>© 2026 IEBCR II Setúbal</span><a href="#inicio">Voltar ao topo ↑</a></div>
 </div></footer>
 
+<script src="ig.js"></script>
 <script>
 /* ====== EDITAR AQUI ====== */
 const CULTOS=[
@@ -297,7 +298,7 @@ const ESPECIAIS=[
  {data:'2026-12-27',titulo:'Culto mais cedo',itens:[{hora:'11:00',nome:'Culto',live:true}]}
 ];
 /* Outros eventos: {data:'2027-01-17',hora:'13:00',nome:'Almoço de família'} */
-const EVENTOS=[];
+const EVENTOS=[].concat(window.IG&&IG.eventos||[]); /* os eventos do Instagram (#agenda) entram aqui sozinhos */
 /* Transmissão em direto dos cultos com live:true. url: ligação da live; onde: 'Facebook', 'YouTube'...; duracao: minutos que a live fica "a decorrer" */
 const LIVE={url:'https://www.youtube.com/@iebcrsetubal2644/live',onde:'YouTube',canal:'https://www.youtube.com/@iebcrsetubal2644',duracao:90};
 /* Foto principal do topo: 'fotos/capa.jpg' */
@@ -339,7 +340,8 @@ const avisos=[...PAUSAS.filter(p=>p.ate>=hojeK).map(p=>'<p><b>'+p.nome+'</b>: ú
 $('avisos').innerHTML=avisos.length?'<h3>Natal e fim de ano</h3>'+avisos.join(''):'';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const quando=k=>{const d=Math.round((doChave(chave(agoraPT()))-doChave(k))/864e5);return d<=0?'hoje':d===1?'ontem':d<14?'há '+d+' dias':longa(k)};
-$('posts').innerHTML=[0,1,2,3].map(i=>{const q=POSTS[i];if(!q)return '<a href="https://www.instagram.com/iebcr/" target="_blank" rel="noopener"><div class="foto"><span>TEMPLATE · foto do post</span></div><time><span class="ph">TEMPLATE · data</span></time><p><span class="ph">TEMPLATE · legenda curta</span></p></a>';
+const POSTS_IG=(window.IG&&IG.posts&&IG.posts.length)?IG.posts:POSTS;
+$('posts').innerHTML=[0,1,2,3].map(i=>{const q=POSTS_IG[i];if(!q)return '<a href="https://www.instagram.com/iebcr/" target="_blank" rel="noopener"><div class="foto"><span>TEMPLATE · foto do post</span></div><time><span class="ph">TEMPLATE · data</span></time><p><span class="ph">TEMPLATE · legenda curta</span></p></a>';
  return '<a href="'+esc(q.link||'https://www.instagram.com/iebcr/')+'" target="_blank" rel="noopener"><div class="foto">'+(q.foto?'<img loading="lazy" alt="Post do Instagram" src="'+esc(q.foto)+'">':'<span>TEMPLATE · foto do post</span>')+'</div>'+(q.data?'<time datetime="'+esc(q.data)+'">'+quando(q.data)+'</time>':'')+'<p>'+esc(q.texto||'')+'</p></a>'}).join('');
 $('mins').innerHTML=[0,1,2,3].map(i=>{const m=MINISTERIOS[i]||{};return '<article><div class="foto">'+(m.foto?'<img alt="'+(m.nome||'Ministério')+'" src="'+m.foto+'">':'<span>TEMPLATE · foto</span>')+'</div><h3>'+(m.nome||'<span class="ph">TEMPLATE · ministério '+(i+1)+'</span>')+'</h3><p>'+(m.texto||'<span class="ph">TEMPLATE · descrição curta</span>')+'</p></article>'}).join('');
 $('gal').innerHTML=[0,1,2,3,4,5].map(i=>'<div class="foto">'+(GALERIA[i]?'<img alt="Foto da igreja" src="'+GALERIA[i]+'">':'<span>TEMPLATE · foto '+(i+1)+'</span>')+'</div>').join('');
@@ -401,7 +403,7 @@ $('ant').onclick=()=>{ver.setMonth(ver.getMonth()-1);calendario()};$('seg').oncl
 const cartao=(dt,tit,corpo)=>'<article class="evento"><div class="dt'+(dt.sem?' sem':'')+'">'+dt.t+'<small>'+dt.s+'</small></div><div><h3>'+tit+'</h3><p>'+corpo+'</p></div></article>';
 const dataCartao=k=>{const d=doChave(k);return{t:d.getDate(),s:d.toLocaleDateString('pt-PT',{month:'short'}).replace('.','')}};
 const especiais=[...ESPECIAIS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.titulo,corpo:e.itens.map(i=>i.hora+' · '+i.nome+(i.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')})),
- ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora}))].sort((a,b)=>a.k.localeCompare(b.k));
+ ...EVENTOS.filter(e=>e.data>=hojeK).map(e=>({k:e.data,tit:e.nome,corpo:DIAS[doChave(e.data).getDay()]+' · '+e.hora+(e.ig?'<span class="live-tag ig-tag">Do Instagram</span>':'')}))].sort((a,b)=>a.k.localeCompare(b.k));
 const fixos=[0,3].map(d=>{const it=CULTOS.filter(c=>c.dia===d);
  const pz=it.map(c=>PAUSAS.find(p=>p.nome===c.nome&&p.ate>=hojeK)).filter(Boolean).map(p=>'<small class="pz">'+p.nome+': última a '+p.ultima+', regressa a '+p.volta+'</small>').join('');
  return cartao({sem:1,t:DIAS[d].slice(0,3).toUpperCase(),s:'Semanal'},DIAS[d],it.map(c=>c.hora+' · '+c.nome+(c.live?'<span class="live-tag">Em direto</span>':'')).join('<br>')+pz)}).join('');
@@ -522,6 +524,7 @@ if(!rm&&cp&&matchMedia('(hover:hover) and (pointer:fine)').matches){var r;addEve
 #live.on-air .lt{color:#fff}#live.on-air .lt i{background:#fff;box-shadow:0 0 0 0 #fff}
 #live.on-air .btn{background:#fff;color:#0b0b0b;border-color:#fff}
 .live-tag{font:700 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;background:var(--az);color:#fff;padding:4px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px;display:inline-block}
+.live-tag.ig-tag{background:transparent;color:var(--az);box-shadow:inset 0 0 0 1px currentColor}
 #live .ph{font:600 14px/1.3 var(--sans);padding:12px 16px;background:var(--cz);color:var(--texto);display:inline-block}
 #live.on-air .ph{background:#fff;color:#0b0b0b}
 @media(max-width:700px){#live{grid-template-columns:minmax(0,1fr);padding:18px}}

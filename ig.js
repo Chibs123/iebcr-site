@@ -1,0 +1,1 @@
+window.IG={"posts":[],"eventos":[]};
